@@ -1,0 +1,44 @@
+{
+  "name": "pas-basic-webapp",
+  "private": true,
+  "version": "0.1",
+  "type": "module",
+  "scripts": {
+    "Development": "vite --host",
+    "-": "",
+    "Build": "vite build",
+    "Preview": "vite preview",
+    "--": "",
+    "Formatting": "prettier --write .",
+    "CheckApp": "svelte-check --tsconfig ./tsconfig.json",
+    "Lint": "prettier --check . && eslint .",
+    "CheckUpdate": "npx npm-check-updates -u && npm i"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@sveltejs/vite-plugin-svelte": "^7.0.0",
+    "@tsconfig/svelte": "^5.0.8",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^25.6.0",
+    "eslint": "^10.2.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-svelte": "^3.17.0",
+    "globals": "^17.5.0",
+    "prettier": "3.8.2",
+    "prettier-plugin-svelte": "^3.5.1",
+    "rollup-plugin-visualizer": "^7.0.1",
+    "svelte": "^5.55.3",
+    "svelte-check": "^4.4.6",
+    "tslib": "^2.8.1",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.58.1",
+    "vite": "^8.0.8",
+    "vite-plugin-compression": "^0.5.1"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "js-yaml": "^4.1.1",
+    "poe-svelte-ui-lib": "^1.9.8",
+    "tailwindcss": "^4.2.2"
+  }
+}

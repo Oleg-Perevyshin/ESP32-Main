@@ -1,0 +1,5 @@
+menu "HTTP Server"
+config USE_HTTP_SERVER
+    bool "Enable HTTP Server"
+    default n
+endmenu

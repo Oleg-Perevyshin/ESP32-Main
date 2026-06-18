@@ -1,0 +1,5 @@
+menu "UDP Manager"
+config USE_UDP_MANAGER
+    bool "Enable UDP"
+    default n
+endmenu

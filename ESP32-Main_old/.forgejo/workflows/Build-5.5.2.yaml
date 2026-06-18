@@ -1,0 +1,45 @@
+# .forgejo/workflows/build-5.5.2.yaml
+name: Build ESP32
+on:
+  workflow_dispatch: {}
+jobs:
+  build:
+    runs-on: esp-idf-5.5.2
+    env:
+      CI_SERVER_URL: ${{ github.server_url }}
+      CI_REPOSITORY: ${{ github.repository }}
+      CI_JOB_TOKEN: ${{ secrets.FORGEJO_ACCESS_TOKEN }}
+      OWNER: ${{ github.repository_owner }}
+      PACKAGE: esp32-main
+      VERSION_FULL: ${{ github.sha }}
+      DEVICES: "00.00.000-00"
+
+    steps:
+      # - name: Переключение на зеркало в Беларуси
+      #   run: |
+      #     rm -f /etc/apt/sources.list.d/debian.sources /etc/apt/sources.list.d/debian-security.sources
+      #     cat <<EOF > /etc/apt/sources.list.d/debian.sources
+      #     Types: deb
+      #     URIs: http://mirror.datacenter.by/debian
+      #     Suites: bookworm bookworm-updates bookworm-backports
+      #     Components: main contrib non-free non-free-firmware
+      #     Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+      #     EOF
+      #     cat <<EOF > /etc/apt/sources.list.d/debian-security.sources
+      #     Types: deb
+      #     URIs: http://mirror.datacenter.by/debian-security
+      #     Suites: bookworm-security
+      #     Components: main contrib non-free non-free-firmware
+      #     Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+      #     EOF
+
+      # - name: Установка зависимостей
+      #   run: apt-get update && apt-get install -qq -y curl jq git cmake nodejs
+
+      - name: Клонирование репозитория
+        run: git clone --recursive "http://${CI_JOB_TOKEN}:x-oauth-basic@${CI_SERVER_URL#http://}/${CI_REPOSITORY}.git" .
+
+      - name: Сборка проекта
+        run: |
+          . /opt/esp/idf/export.sh
+          idf.py build

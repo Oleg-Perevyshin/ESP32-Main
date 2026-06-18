@@ -1,0 +1,26 @@
+name: Qwen Coder 3 (30b/256K)
+version: 1.0.0
+schema: v1
+
+models:
+  - name: Qwen Coder 3 (30b/256K)
+    provider: ollama
+    model: qwen3-coder:30b
+    baseUrl: http://ai-driver.poe-gw.keenetic.pro:65080
+    apiBase: http://ai-driver.poe-gw.keenetic.pro:65080
+    roles:
+      - chat
+      - edit
+      - apply
+    requestOptions:
+      timeout: 120000
+      keepAlive: true
+    completionOptions:
+      stream: false
+    httpOptions:
+      family: 4
+
+embeddingsProvider:
+  provider: ollama
+  model: nomic-embed-text:latest
+  apiBase: http://ai-driver.poe-gw.keenetic.pro:65080

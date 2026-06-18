@@ -1,0 +1,26 @@
+# main/02.00.000-00/config.yaml
+name: "Basic Module"
+description: "Simple Module from ESP32"
+dependencies:
+  - espressif/esp_websocket_client: ^1.6.1
+  - espressif/mdns: ^1.9.1
+  - joltwallet/littlefs: ^1.20.3
+
+core:
+  - api_service
+  - common
+  - config_service
+  - http_service
+  - file_system
+  - spi_service
+  - gp_out
+  - module_service
+  - status_led
+  - system_console
+  - update_service
+  - wifi_service
+
+drivers:
+  - ESP32C3_SX1262
+
+utilities:

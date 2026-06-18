@@ -1,0 +1,26 @@
+name: Qwen 2.5 Coder (14b/16K)
+version: 1.0.0
+schema: v1
+
+models:
+  - name: Qwen 2.5 Coder (14b/16K)
+    provider: ollama
+    model: qwen2.5-coder:14b
+    baseUrl: http://ai-driver.poe-gw.keenetic.pro:65080
+    apiBase: http://ai-driver.poe-gw.keenetic.pro:65080
+    roles:
+      - chat
+      - edit
+      - apply
+    requestOptions:
+      timeout: 120000
+      keepAlive: true
+    completionOptions:
+      stream: false
+    httpOptions:
+      family: 4
+
+embeddingsProvider:
+  provider: ollama
+  model: nomic-embed-text:latest
+  apiBase: http://ai-driver.poe-gw.keenetic.pro:65080

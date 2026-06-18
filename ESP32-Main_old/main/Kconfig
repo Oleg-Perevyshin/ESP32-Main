@@ -1,0 +1,195 @@
+config USE_DEVICE_ID
+    string "Device ID"
+config USE_MODEL_DESCRIPTION
+    string "Model description"
+config USE_DEV_FW
+    int "Device firmware version"
+    default 0
+config USE_MANUFACTURER
+    string "Manufacturer name"
+config USE_MANUFACTURER_URL
+    string "Manufacturer URL"
+config USE_SERVER_HOST
+    string "Server host"
+config USE_SERVER_WS_HOST
+    string "Server Websocket host"
+config USE_DEVICE_URL
+    string "Device URL"
+config USE_SYSTEM_USER
+    string "System user"
+config USE_SYSTEM_PASSWORD
+    string "System password"
+
+# Core
+menu "Core"
+config USE_WIFI_MANAGER
+    bool "Enable WIFI Manager"
+    default n
+config USE_UDP_MANAGER
+    bool "Enable UDP Manager"
+    default n
+config USE_HTTP_SERVER
+    bool "Enable HTTP Server"
+    default n
+config USE_HTTP_CLIENT
+    bool "Enable HTTP Client"
+    default n
+config USE_OTA_MANAGER
+    bool "Enable OTA Manager"
+    default n
+config USE_STATUS_LED_MODE
+    int "Status Led Mode"
+    default 0
+config USE_STATUS_LED_PIN
+    int "Status Led Pin"
+config USE_STATUS_LED_NUM
+    int "Status Led Num"
+config USE_FILE_SYSTEM
+    bool "Enable File System (LittleFS)"
+    default n
+config USE_RESOURCE_MONITOR
+    bool "Enable Resource Monitor"
+    default n
+endmenu
+
+# Интерфейсы
+menu "Interface"
+config USE_I2C_HOST_0
+    bool "Enable I2C Host 0"
+    default n
+config USE_I2C_0_SCL_PIN
+    int "I2C bus SCL pin"
+config USE_I2C_0_SDA_PIN
+    int "I2C bus SDA pin"
+
+config USE_SPI_HOST_2
+    bool "Enable SPI Host 2"
+    default n
+config USE_SPI_2_MISO_PIN
+    int "SPI2 MISO pin"
+config USE_SPI_2_MOSI_PIN
+    int "SPI2 MOSI pin"
+config USE_SPI_2_SCLK_PIN
+    int "SPI2 SCLK pin"
+config USE_UART_1_TX
+    int "UART1 TX pin"
+config USE_UART_1_RX
+    int "UART1 RX pin"
+endmenu
+
+# Magnetometer
+menu "Magnetometer"
+config USE_MAGNETOMETER
+    bool "Enable magnetometer"
+    default n
+
+config USE_RM3100
+    bool "Enable magnetometer RM3100"
+    default n
+config USE_RM3100_I2C_FREQ_HZ
+    int "RM3100 I2C FREQ HZ"
+config USE_RM3100_I2C_HOST
+    int "RM3100 I2C Host"
+endmenu
+
+# IMU
+menu "IMU"
+config USE_IMU
+    bool "Enable IMU"
+    default n
+config USE_ICM42688
+    bool "Enable IMU ICM42688"
+    default n
+config USE_ICM42688_SPI_HOST
+    int "ICM42688 SPI host number"
+config USE_ICM42688_SPI_FREQ
+    int "ICM42688 SPI frequency (Hz)"
+config USE_ICM42688_SPI_CS_PIN
+    int "ICM42688 SPI CS pin"
+    default -1
+config USE_ICM42688_SPI_INT_PIN
+    int "ICM42688 SPI INT pin"
+endmenu
+
+# MCP2518FD
+menu "MCP2518FD"
+config USE_MCP2518FD
+    bool "Enable MCP2518FD"
+    default n
+config USE_MCP2518FD_HOST
+    int "MCP2518FD SPI host number"
+config USE_MCP2518FD_FREQ
+    int "MCP2518FD SPI frequency (Hz)"
+config USE_MCP2518FD_SPEED_MODE
+    int "MCP2518FD CAN speed mode"
+config USE_MCP2518FD_CS_PIN
+    int "MCP2518FD SPI CS pin"
+    default -1
+config USE_MCP2518FD_INT_PIN
+    int "MCP2518FD SPI INT pin"
+    default -1
+endmenu
+
+# External Storage
+menu "External Storage"
+config USE_EXTERNAL_STORAGE
+    bool "Enable External Storage"
+    default n
+config USE_W25N01
+    bool "Enable W25N01"
+    default n
+config USE_W25N01_HOST
+    int "W25N01 SPI host number"
+config USE_W25N01_FREQ
+    int "W25N01 SPI frequency (Hz)"
+config USE_W25N01_CS_PIN
+    int "W25N01 SPI CS pin"
+    default -1
+endmenu
+
+
+
+# Дисплей
+menu "Interface"
+config USE_DISPLAY
+    bool "Enable display"
+    default n
+config USE_ESP32_3248S035_HOST
+    int "ESP32_3248S035 Host"
+config USE_DISPLAY_WIDTH
+    int "Display Width"
+config USE_DISPLAY_HEIGHT
+    int "Display Height"
+
+config USE_DISPLAY_CS_PIN
+    int "Display CS Pin"
+config USE_DISPLAY_DC_PIN
+    int "Display DC Pin"
+config USE_DISPLAY_RST_PIN
+    int "Display RST Pin"
+config USE_DISPLAY_LED_PIN
+    int "Display Led Pin"
+
+config DISPLAY_TOUCHSCREEN_INT_PIN
+    int "Display Touchscreen INT Pin"
+config DISPLAY_TOUCHSCREEN_RST_PIN
+    int "Display Touchscreen RST Pin"
+endmenu
+
+
+# Навигационный модуль
+menu "GNSS"
+config USE_GNSS
+    bool "Enable GNSS"
+    default n
+config USE_TAU951M_P2
+    bool "Enable TAU951M-P2"
+    default n
+config USE_TAU951M_P2_UART_HOST
+    int "Enable TAU951M-P2 UART host"
+config USE_TAU951M_P2_RESET_PIN
+    int "TAU951M-P2 RESET pin"
+config USE_TAU951M_P2_BOOT_PIN
+    int "TAU951M-P2 BOOT pin"
+endmenu
+

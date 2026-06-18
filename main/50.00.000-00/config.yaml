@@ -1,0 +1,29 @@
+# main/50.00.000-00/config.yaml
+name: "Basic LVGL"
+description: "LVGL Test"
+dependencies:
+  - idf: ^6.0.0
+  - espressif/esp_websocket_client: ^1.6.1
+  - espressif/mdns: ^1.10.1
+  - joltwallet/littlefs: ^1.20.4
+  - lvgl/lvgl: ^9.4.0
+  - espressif/esp_lvgl_port: ^2.7.0
+  - espressif/esp_lcd_touch: ^1.2.1
+  - espressif/esp_lcd_touch_gt911: ^1.2.0~1
+
+core:
+  - api_service
+  - common
+  - config_service
+  - i2c_service
+  - file_system
+  - gp_out
+  - http_service
+  - status_led
+  - system_console
+  - update_service
+  - wifi_service
+
+drivers:
+
+utilities:

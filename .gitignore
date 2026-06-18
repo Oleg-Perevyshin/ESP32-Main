@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Метаданные
+.directory
+.vscode
+
+# Артефакты сборки
+.cache
+build/
+
+# ESP-IDF файлы компиляции
+sdkconfig.old
+sdkconfig
+dependencies.lock
+
+# ESP-IDF зависимости
+/components/.idf/
+**/components/.idf/
+managed_components/
+**/idf_component.yml
+.espressif/

@@ -1,0 +1,15 @@
+idf_component_register(
+  SRCS
+    "common.c"
+    "dictionary.c"
+    "api_manager.c"
+  INCLUDE_DIRS
+    "."
+  REQUIRES
+    json
+    core
+    modules
+    drivers
+    interfaces
+    mbedtls
+)

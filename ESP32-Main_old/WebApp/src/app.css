@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+@source "../node_modules/poe-svelte-ui-lib/dist";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  font-family:
+    'Montserrat',
+    -apple-system,
+    BlinkMacSystemFont,
+    segoe ui,
+    Roboto,
+    helvetica neue,
+    Arial,
+    noto sans,
+    sans-serif,
+    apple color emoji,
+    segoe ui emoji,
+    segoe ui symbol,
+    noto color emoji;
+  font-weight: 450;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  min-width: 640px;
+  text-align: center;
+  font-size: 13px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: bold;
+}
+h1 {
+  font-size: 1.8rem;
+}
+h2 {
+  font-size: 1.6rem;
+}
+h3 {
+  font-size: 1.4rem;
+}
+h4 {
+  font-size: 1.2rem;
+}
+h5 {
+  font-size: 1rem;
+}
+h6 {
+  font-size: 0.8rem;
+}
+
+p {
+  margin: 0;
+}
+
+label {
+  margin: 0;
+  font-weight: bold;
+}
+
+/* Цветовая гамма */
+.light {
+  --back-color: #ffffff; /* Белый */
+  --border-color: #b2bbca; /* Светлые серо-голубые границы */
+  --container-color: #f3f4f6; /* gray-100 */
+  --field-color: #ecf2fa; /*цвет маленьких полей, например полей ввода*/
+  --shadow-color: #34343a;
+
+  --gray-color: #d1d5db; /* gray-300 */
+  --red-color: #fca5a5; /* red-300 */
+  --orange-color: #fdba74; /* orange-300 */
+  --yellow-color: #fde047; /* yellow-300 */
+  --green-color: #86efac; /* green-300 */
+  --cyan-color: #67e8f9; /* cyan-300 */
+  --blue-color: #93c5fd; /* blue-300 */
+  --purple-color: #d8b4fe; /* purple-300 */
+  --pink-color: #f9a8d4; /* pink-300 */
+}
+
+.dark {
+  --back-color: #111827; /* gray-900 */
+  --border-color: #585c63; /* Границы - темный серо-синий */
+  --container-color: #1f2937; /* gray-800 */
+  --field-color: #2d3748; /*цвет маленьких полей, например полей ввода*/
+  --shadow-color: #d4d4d8;
+
+  --gray-color: #374151; /* gray-700 */
+  --red-color: #b91c1c; /* red-700 */
+  --orange-color: #c2410c; /* orange-700 */
+  --yellow-color: #ca8a04; /* yellow-600 */
+  --green-color: #15803d; /* green-700 */
+  --cyan-color: #0e7490; /* cyan-700 */
+  --blue-color: #1d4ed8; /* blue-600 */
+  --purple-color: #7e22ce; /* purple-700 */
+  --pink-color: #be185d; /* pink-700 */
+}
+
+.bg-max {
+  --bg-color: var(--back-color);
+}
+.bg-gray {
+  --bg-color: var(--gray-color);
+}
+.bg-red {
+  --bg-color: var(--red-color);
+}
+.bg-orange {
+  --bg-color: var(--orange-color);
+}
+.bg-yellow {
+  --bg-color: var(--yellow-color);
+}
+.bg-green {
+  --bg-color: var(--green-color);
+}
+.bg-cyan {
+  --bg-color: var(--cyan-color);
+}
+.bg-blue {
+  --bg-color: var(--blue-color);
+}
+.bg-purple {
+  --bg-color: var(--purple-color);
+}
+.bg-pink {
+  --bg-color: var(--pink-color);
+}

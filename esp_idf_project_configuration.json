@@ -1,0 +1,104 @@
+{
+  "00.00.000-00": {
+    "build": {
+      "compileArgs": [],
+      "ninjaArgs": [],
+      "sdkconfigDefaults": []
+    },
+    "env": {
+      "DEVICE_CODE": "00.00.000-00",
+      "IDF_TARGET": "esp32"
+    },
+    "idfTarget": "esp32",
+    "openOCD": {
+      "configs": [],
+      "args": []
+    },
+    "tasks": {}
+  },
+  "01.00.000-00": {
+    "build": {
+      "compileArgs": [],
+      "ninjaArgs": [],
+      "sdkconfigDefaults": []
+    },
+    "env": {
+      "DEVICE_CODE": "01.00.000-00",
+      "IDF_TARGET": "esp32"
+    },
+    "idfTarget": "esp32",
+    "openOCD": {
+      "configs": [],
+      "args": []
+    },
+    "tasks": {}
+  },
+  "02.00.000-00": {
+    "build": {
+      "compileArgs": [],
+      "ninjaArgs": [],
+      "sdkconfigDefaults": []
+    },
+    "env": {
+      "DEVICE_CODE": "02.00.000-00",
+      "IDF_TARGET": "esp32c3"
+    },
+    "idfTarget": "esp32c3",
+    "openOCD": {
+      "configs": [],
+      "args": []
+    },
+    "tasks": {}
+  },
+  "10.00.000-00": {
+    "build": {
+      "compileArgs": [],
+      "ninjaArgs": [],
+      "sdkconfigDefaults": []
+    },
+    "env": {
+      "DEVICE_CODE": "10.00.000-00",
+      "IDF_TARGET": "esp32s3"
+    },
+    "idfTarget": "esp32s3",
+    "openOCD": {
+      "configs": [],
+      "args": []
+    },
+    "tasks": {}
+  },
+  "50.00.000-00": {
+    "build": {
+      "compileArgs": [],
+      "ninjaArgs": [],
+      "sdkconfigDefaults": []
+    },
+    "env": {
+      "DEVICE_CODE": "50.00.000-00",
+      "IDF_TARGET": "esp32s3"
+    },
+    "idfTarget": "esp32s3",
+    "openOCD": {
+      "configs": [],
+      "args": []
+    },
+    "tasks": {}
+  },
+  "50.10.000-00": {
+    "build": {
+      "compileArgs": [],
+      "ninjaArgs": [],
+      "sdkconfigDefaults": []
+    },
+    "env": {
+      "DEVICE_CODE": "50.10.000-00",
+      "IDF_TARGET": "esp32s3"
+    },
+    "idfTarget": "esp32s3",
+    "openOCD": {
+      "configs": [],
+      "args": []
+    },
+    "tasks": {}
+  }
+}

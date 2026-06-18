@@ -1,0 +1,5 @@
+menu "WiFi Manager"
+config USE_WIFI_MANAGER
+    bool "Enable WiFi"
+    default n
+endmenu

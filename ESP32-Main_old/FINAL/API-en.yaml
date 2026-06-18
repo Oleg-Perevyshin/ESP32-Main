@@ -1,0 +1,440 @@
+DevID: FFFF
+DevSN:
+DevName: WiFi Module
+Description: Basic WiFi Module
+DevFW:
+UIBlocks:
+  - BlockID: WebSettings
+    Label: Web Settings
+    Description: General Web Settings
+    Parameters:
+      - ParamID: WebAccess
+        Label: Web Access
+        Description: Access to Web Interface
+        UIComponents:
+          - Type: Input
+            UiID: WebUser
+            Label: User Name
+            Props: { maxLength: 16 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: WebUser
+              Variables: [WebUser]
+          - Type: Input
+            UiID: WebPsw
+            Label: Password
+            Props: { maxLength: 16 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: WebPsw
+              Variables: [WebPsw]
+          - Type: Button
+            UiID: SaveWebAccess
+            Label: Save
+            ClassName: mt-4 w-56
+            EventHandler:
+              Action: setValues
+              Header: SET
+              Argument: Save
+              Variables: [WebUser, WebPsw]
+      - ParamID: DevNames
+        Label: Device Names
+        Description: Device Name and Host Name
+        UIComponents:
+          - Type: Input
+            UiID: DevName
+            Label: Device Name
+            Props: { maxLength: 17 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: DevName
+              Variables: [DevName]
+          - Type: Input
+            UiID: HostName
+            Label: Host Name
+            Props: { maxLength: 32 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: HostName
+              Variables: [HostName]
+          - Type: Button
+            UiID: SaveDevNames
+            Label: Save
+            ClassName: mt-4 w-56
+            EventHandler:
+              Action: setValues
+              Header: SET
+              Argument: Save
+              Variables: [DevName, HostName]
+  - BlockID: WiFiSettings
+    Label: WiFi Settings
+    Description: General WiFi Settings
+    Parameters:
+      - ParamID: WiFiMode
+        Label: WiFi Mode
+        Description: WiFi Mode (STA, AP, APSTA)
+        UIComponents:
+          - Type: Select
+            UiID: WiFiMode
+            Label: Device WiFi Mode
+            ClassName: w-64
+            Options: WiFiMode-S
+            EventHandler:
+              Action: setValue
+              Header: SET
+              Argument: WiFiSettings
+              Variables: [WiFiMode]
+      - ParamID: STAMode
+        Label: STA Mode
+        Description: Settings for STA Mode
+        UIComponents:
+          - Type: Input
+            UiID: StaSSID
+            Label: STA SSID
+            Props: { maxLength: 32 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: StaSSID
+              Variables: [StaSSID]
+          - Type: Input
+            UiID: StaPSK
+            Label: STA Password
+            Props: { maxLength: 64 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: StaPSK
+              Variables: [StaPSK]
+          - Type: ButtonGroup
+            UiID: IPMode
+            Label: STA IP Mode
+            Description:
+            ClassName:
+            Options: IPMode-S
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: updateValue
+              Variables: [updateValue]
+          - Type: Input
+            UiID: StaIP
+            Label: STA IP Address
+            Props: { maxLength: 15 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: StaIP
+              Variables: [StaIP]
+          - Type: Input
+            UiID: StaMS
+            Label: STA Mask
+            Props: { maxLength: 15 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: StaMS
+              Variables: [StaMS]
+          - Type: Input
+            UiID: StaGW
+            Label: STA Gateway
+            Props: { maxLength: 15 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: StaGW
+              Variables: [StaGW]
+          - Type: Button
+            UiID: SaveSTAMode
+            Label: Save
+            ClassName: mt-4 w-56
+            EventHandler:
+              Action: setValues
+              Header: SET
+              Argument: Save
+              Variables: [StaSSID, StaPSK, IPMode, StaIP, StaMS, StaGW]
+      - ParamID: APMode
+        Label: AP Mode
+        Description: Settings for AP Mode
+        UIComponents:
+          - Type: Input
+            UiID: ApSSID
+            Label: AP SSID
+            Props: { maxLength: 32 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: ApSSID
+              Variables: [ApSSID]
+          - Type: Input
+            UiID: ApPSK
+            Label: AP Password (min 8)
+            Props: { maxLength: 64 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: ApPSK
+              Variables: [ApPSK]
+          - Type: Input
+            UiID: ApIP
+            Label: AP IP Address
+            Props: { maxLength: 15 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: ApIP
+              Variables: [ApIP]
+          - Type: Input
+            UiID: ApMS
+            Label: AP Mask
+            Props: { maxLength: 15 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: ApMS
+              Variables: [ApMS]
+          - Type: Input
+            UiID: ApGW
+            Label: AP Gateway
+            Props: { maxLength: 15 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: ApGW
+              Variables: [ApGW]
+          - Type: Button
+            UiID: SaveAPMode
+            Label: Save
+            ClassName: mt-4 w-56
+            EventHandler:
+              Action: setValues
+              Header: SET
+              Argument: Save
+              Variables: [ApSSID, ApPSK, ApIP, ApMS, ApGW]
+  - BlockID: Control
+    Label: Control
+    Description: Control Panel
+    Parameters:
+      - ParamID: TestRelay
+        Label: Test Relay
+        Description: Test Relay Module
+        UIComponents:
+          - Type: Switch
+            UiID: LoRaR1
+            Label: Relay 1
+            ClassName:
+            EventHandler:
+              Action: setValue
+              Header: SET
+              Argument: DeviceConfig.LoRaR1
+              Variables: [LoRaR1]
+          - Type: Slider
+            UiID: LoRaR1Del
+            Label: Delay LoRaR1 Off (1..60) sec
+            ClassName: w-full
+            Props:
+              min: 1
+              max: 60
+              step: 1
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: LoRaR1Del
+              Variables: [LoRaR1Del]
+          - Type: Switch
+            UiID: LoRaR2
+            Label: Relay 2
+            ClassName:
+            EventHandler:
+              Action: setValue
+              Header: SET
+              Argument: DeviceConfig.LoRaR2
+              Variables: [LoRaR2]
+          - Type: Slider
+            UiID: LoRaR2Del
+            Label: Delay LoRaR2 Off (1..60) sec
+            ClassName: w-full
+            Props:
+              min: 1
+              max: 60
+              step: 1
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: LoRaR2Del
+              Variables: [LoRaR2Del]
+          - Type: Button
+            UiID: SaveRelayDelay
+            Label: Save
+            ClassName: mt-4 w-56
+            EventHandler:
+              Action: setValues
+              Header: SET
+              Argument: Save
+              Variables: [LoRaR1Del, LoRaR2Del]
+      - ParamID: LoRaConfig
+        Label: LoRa Config
+        Description: Settings for LoRa Module
+        UIComponents:
+          - Type: Input
+            UiID: LoRaTxP
+            Label: Tx Power (0..22)
+            Props: { maxLength: 2 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: LoRaTxP
+              Variables: [LoRaTxP]
+          - Type: Input
+            UiID: LoRaFRQ
+            Label: Frequency (470..510) MHz
+            Props: { minLength: 3, maxLength: 3 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: LoRaFRQ
+              Variables: [LoRaFRQ]
+          - Type: Input
+            UiID: LoRaSF
+            Label: Spreading Factor (5..12)
+            Props: { minLength: 1, maxLength: 2 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: LoRaSF
+              Variables: [LoRaSF]
+          - Type: Input
+            UiID: LoRaBW
+            Label: Band Width (0..6)
+            Props: { maxLength: 1 }
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: LoRaBW
+              Variables: [LoRaBW]
+          - Type: Button
+            UiID: SaveLoRa
+            Label: Save
+            ClassName: mt-4 w-56
+            EventHandler:
+              Action: setValues
+              Header: SET
+              Argument: Save
+              Variables: [LoRaTxP, LoRaFRQ, LoRaSF, LoRaBW]
+  - BlockID: Service
+    Label: Service
+    Description: Service Actions
+    Parameters:
+      - ParamID: SystemInfo
+        Label: System Info
+        Description: Device Information
+        UIComponents:
+          - Type: Paragraph
+            UiID: DevRun
+            Label: Number of Device Starts
+            ClassName:
+      - ParamID: SystemActions
+        Label: System Actions
+        Description: Restart and Restore Default Configuration
+        UIComponents:
+          - Type: Button
+            UiID: Restart
+            Label: Restart Module
+            ClassName: mt-4 w-56
+            EventHandler:
+              Action: setValue
+              Header: SET
+              Argument: Restart
+              Variables: [Restart]
+          - Type: Button
+            UiID: DefaultConfig
+            Label: Reset to Default Config
+            ClassName: mt-4 w-56
+            EventHandler:
+              Action: setValue
+              Header: SET
+              Argument: DefaultConfig
+              Variables: [DefaultConfig]
+      - ParamID: StatusLog
+        Label: Status Log Params
+        Description: Parameters for Status Log
+        UIComponents:
+          - Type: Paragraph
+            UiID: DevRun
+            Label: Device Run
+            ClassName: w-full
+          - Type: ButtonGroup
+            UiID: DebLevel
+            Label: Log. Level
+            ClassName: w-full
+            Options: DebLevel-S
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: DebLevel
+              Variables: [DebLevel]
+          - Type: ColorPicker
+            UiID: DebColor
+            Label: Led Color
+            ClassName: w-full
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: DebColor
+              Variables: [DebColor]
+          - Type: Button
+            UiID: SaveDebLog
+            Label: Save
+            ClassName: mt-4 w-56
+            EventHandler:
+              Action: setValues
+              Header: SET
+              Argument: Save
+              Variables: [DebLevel, DebColor]
+      - ParamID: UpdateActions
+        Label: Update Actions
+        Description: Device Update Manager
+        UIComponents:
+          - Type: Input
+            UiID: DevID
+            Label: Device ID
+            Props: { maxLength: 4 }
+            ClassName:
+            EventHandler:
+              Action: updateValue
+              Header: SET
+              Argument: DevID
+              Variables: [DevID]
+          - Type: Select
+            UiID: VerFW
+            Label: Versions
+            ClassName: mt-4 w-56
+            Options: VerFW-S
+            EventHandler:
+              Action: updateValue
+              Variables: [VerFW]
+          - Type: Button
+            UiID: CheckUpdate
+            Label: Check Update
+            ClassName: mt-4 w-56
+            EventHandler:
+              Action: setValues
+              Header: SET
+              Argument: UpgradeDevice
+              Variables: [DevID, VerFW]
+          - Type: HiddenField
+            UiID: isUpgrade
+            DefValue: true
+          - Type: Button
+            UiID: UpdateByID
+            Label: Upgrade Module
+            ClassName: mt-4 w-56
+            EventHandler:
+              Action: setValues
+              Header: SET
+              Argument: UpgradeDevice
+              Variables: [DevID, VerFW, isUpgrade]

@@ -1,0 +1,30 @@
+# .forgejo/workflows/build-5.5.2.yaml
+name: Build ESP32
+on:
+  workflow_dispatch: {}
+jobs:
+  build:
+    runs-on: esp-idf-5.5.2
+    strategy:
+      matrix:
+        device: ['00.00.000-00']
+    env:
+      CI_SERVER_URL: ${{ github.server_url }}
+      CI_REPOSITORY: ${{ github.repository }}
+      CI_JOB_TOKEN: ${{ secrets.FORGEJO_ACCESS_TOKEN }}
+      OWNER: ${{ github.repository_owner }}
+      PACKAGE: esp32-main
+      VERSION_FULL: ${{ github.sha }}
+      DEVICE_CODE: ${{ matrix.device }}
+
+    steps:
+      # - name: Установка зависимостей
+      #   run: apt-get update && apt-get install -qq -y curl jq git cmake nodejs
+
+      - name: Клонирование репозитория
+        run: git clone --recursive "http://${CI_JOB_TOKEN}:x-oauth-basic@${CI_SERVER_URL#http://}/${CI_REPOSITORY}.git" .
+
+      - name: Сборка проекта
+        run: |
+          . /opt/esp/idf/export.sh
+          idf.py build -DDEVICE_CODE=$DEVICE_CODE

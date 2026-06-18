@@ -1,0 +1,5 @@
+menu "HTTP Client"
+config USE_HTTP_CLIENT
+    bool "Enable HTTP Client"
+    default n
+endmenu

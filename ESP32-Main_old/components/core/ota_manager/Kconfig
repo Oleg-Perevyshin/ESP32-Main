@@ -1,0 +1,5 @@
+menu "OTA Manager"
+config USE_OTA_MANAGER
+    bool "Enable OTA"
+    default n
+endmenu
